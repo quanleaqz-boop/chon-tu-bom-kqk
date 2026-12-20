@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bản in</title><link rel="icon" href="icons/icon-192.png"></head>
+<body>
+<script>
+(function () {
+  var d; try { d = JSON.parse(sessionStorage.getItem('kqk-print')); } catch (e) { }
+  if (!d) { document.body.innerHTML = '<p style="font-family:sans-serif;padding:20px">Không có tài liệu để in. <a href="./">Quay lại</a></p>'; return; }
+  var bar = '<div id="pbar"><button id="pBack">← Quay lại</button><button id="pPrint">Lưu PDF / In</button><span id="pTip">Android: chọn máy in <b>Lưu dưới dạng PDF</b>. iPhone: ở màn hình In, bấm nút Chia sẻ ↑ rồi Lưu vào Tệp hoặc gửi Zalo.</span></div>'
+    + '<style>#pbar{position:sticky;top:0;z-index:99;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top));background:#082f66;color:#fff;font:13px/1.35 sans-serif}#pbar span{order:3;flex:1 1 100%;font-size:12px;color:#cfe0f7}#pbar button{font:600 15px sans-serif;padding:10px 14px;border-radius:7px;border:0;cursor:pointer}#pPrint{background:#19b5e6;color:#04203f;flex:1}#pBack{background:#ffffff22;color:#fff}'
+    + '@media screen{html{background:#5b6478}body{margin:0}section.pg{margin:12px auto!important;box-shadow:0 2px 12px #0006}}'
+    + '@media screen and (max-width:820px){section.pg{zoom:.46}}'
+    + '@media print{#pbar{display:none!important}}</style>'
+    + '<script>document.getElementById("pBack").onclick=function(){history.length>1?history.back():location.href=location.pathname.replace(/print\\.html.*$/,"")};document.getElementById("pPrint").onclick=function(){window.print()};<\/script>';
+  var h = d.html.replace('<head>', '<head><base href="assets/"><link rel="icon" href="../icons/icon-192.png"><meta name="viewport" content="width=device-width, initial-scale=1">')
+    .replace(/<title>[^<]*<\/title>/, '').replace('</head>', '<title>' + d.name.replace(/</g, '') + '</title></head>')
+    .replace(/<body([^>]*)>/, '<body$1>' + bar);
+  setTimeout(function () { document.open(); document.write(h); document.close(); }, 0);
+})();
+</script></body></html>

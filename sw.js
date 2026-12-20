@@ -1,0 +1,61 @@
+// Service worker: lưu toàn bộ app vào máy để chạy không cần mạng. Sinh bởi tools/gen_sw.py
+const CACHE = 'kqk-80c97611e4';
+const FILES = [
+"./",
+"app.css",
+"app.js",
+"assets/data.json",
+"assets/doc.css",
+"assets/fonts/be-vietnam-pro-latin-400-normal.woff2",
+"assets/fonts/be-vietnam-pro-latin-600-normal.woff2",
+"assets/fonts/be-vietnam-pro-latin-700-normal.woff2",
+"assets/fonts/be-vietnam-pro-latin-800-normal.woff2",
+"assets/fonts/be-vietnam-pro-vietnamese-400-normal.woff2",
+"assets/fonts/be-vietnam-pro-vietnamese-600-normal.woff2",
+"assets/fonts/be-vietnam-pro-vietnamese-700-normal.woff2",
+"assets/fonts/be-vietnam-pro-vietnamese-800-normal.woff2",
+"assets/img/dg/d15.png",
+"assets/img/dg/d16.png",
+"assets/img/dg/d17.png",
+"assets/img/dg/d18.png",
+"assets/img/dg/d19.png",
+"assets/img/dg/d20.png",
+"assets/img/dg/d21.png",
+"assets/img/dg/d22.png",
+"assets/img/dg/d23.png",
+"assets/img/dg/d24.png",
+"assets/img/dg/d25a.png",
+"assets/img/dg/d25b.png",
+"assets/img/dg/d25c.png",
+"assets/img/dg/d26.png",
+"assets/img/dg/d27.png",
+"assets/img/dg/d28.png",
+"assets/img/dg/d29.png",
+"assets/img/dg/d30.png",
+"assets/img/kq-logo-w.png",
+"assets/img/kq-logo.png",
+"assets/img/pe-1e.png",
+"assets/img/pe-hero.png",
+"assets/img/pe-pair.png",
+"assets/img/steel-button.jpg",
+"assets/img/steel-pcm820.jpg",
+"assets/img/steel-pcm830.jpg",
+"docgen.js",
+"icons/icon-180.png",
+"icons/icon-192.png",
+"icons/icon-512.png",
+"icons/maskable-512.png",
+"index.html",
+"lib/exceljs.min.js",
+"logic.js",
+"manifest.webmanifest",
+"print.html",
+"web.js",
+"xlsx.js"
+];
+self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request)));
+});

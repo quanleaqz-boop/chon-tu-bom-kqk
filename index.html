@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#082f66">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Chọn tủ KQK">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<title>Chọn tủ bơm KQK – Q&amp;F Việt Nam</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <img src="assets/img/kq-logo-w.png" class="logo" alt="Kaiquan">
+  <div class="ttl"><b>Chọn tủ điều khiển bơm KQK</b><span>Q&amp;F Việt Nam · dữ liệu catalog KQK-E-B 2025/10</span></div>
+  <nav>
+    <button data-tab="sel" class="on">Chọn tủ</button>
+    <button data-tab="set">Cài đặt</button>
+  </nav>
+</header>
+
+<main>
+<!-- ================= CHỌN TỦ ================= -->
+<section id="tab-sel" class="tab on">
+  <form id="f" class="side" autocomplete="off">
+    <h3>1. Bơm cần điều khiển</h3>
+    <label class="lb">Loại bơm</label>
+    <div class="radios">
+      <label><input type="radio" name="type" value="E" checked> <span><b>Không có dây tín hiệu bảo vệ</b><small>Bơm chỉ có cáp động lực → tủ dòng E</small></span></label>
+      <label><input type="radio" name="type" value="B"> <span><b>Có dây tín hiệu rò nước, quá nhiệt</b><small>Bơm có dây cảm biến về tủ → tủ dòng B</small></span></label>
+    </div>
+    <div class="row2">
+      <div><label class="lb" for="n">Số bơm</label>
+        <select id="n"><option value="1">1 bơm</option><option value="2" selected>2 bơm</option><option value="3">3 bơm</option></select></div>
+      <div><label class="lb" for="kW">Công suất mỗi bơm (kW)</label>
+        <input id="kW" type="number" step="0.01" min="0" value="1.5" list="kwl"><datalist id="kwl"></datalist></div>
+    </div>
+    <div class="row2">
+      <div><label class="lb" for="I">Dòng định mức (A)</label><input id="I" type="number" step="0.1" min="0" placeholder="để trống = ước tính"></div>
+      <div><label class="lb" for="app">Ứng dụng</label><input id="app" value="bơm chìm nước thải" list="appl">
+        <datalist id="appl"><option value="bơm chìm nước thải"><option value="bơm chìm nước mưa"><option value="bơm chìm thoát nước tầng hầm"><option value="bơm chìm"></datalist></div>
+    </div>
+    <div class="row2">
+      <div><label class="lb" for="Q">Lưu lượng (m³/h)</label><input id="Q" placeholder="không bắt buộc"></div>
+      <div><label class="lb" for="H">Cột áp (m)</label><input id="H" placeholder="không bắt buộc"></div>
+    </div>
+
+    <h3>2. Yêu cầu tủ</h3>
+    <div class="row2">
+      <div><label class="lb" for="mat">Vỏ tủ</label>
+        <select id="mat"><option value="any">Bất kỳ</option><option value="PE">Nhựa PE IP55</option><option value="steel">Thép carbon</option></select></div>
+      <div><label class="lb" for="cfg">Linh kiện</label>
+        <select id="cfg"><option value="T">T – thông dụng</option><option value="G">G – cao cấp</option><option value="any">Bất kỳ</option></select></div>
+    </div>
+    <label class="lb" for="panel">Mặt tủ (tủ thép)</label>
+    <select id="panel"><option value="any">Bất kỳ</option><option value="btn">Nút nhấn + đèn báo</option><option value="PCM">Bộ điều khiển PCM820G / PCM830G</option></select>
+    <div class="checks">
+      <label><input type="checkbox" id="ba"> Cổng tín hiệu BA/BMS (-BA)</label>
+      <label><input type="checkbox" id="el"> Bảo vệ chống dòng rò (-EL)</label>
+    </div>
+    <p class="hint" id="hint"></p>
+  </form>
+
+  <div class="mainc">
+    <div id="res"></div>
+    <div id="alts"></div>
+    <div id="exp" class="card" hidden>
+      <h3>3. Bơm và tủ cho hạng mục này</h3>
+      <div class="grid3">
+        <div class="span2"><label class="lb" for="tag">Hạng mục / vị trí (theo BOQ)</label><input id="tag" placeholder="vd: Trạm bơm nước thải P1, hố ga tầng hầm B2"></div>
+        <div><label class="lb" for="qty">Số lượng tủ</label><input id="qty" type="number" min="1" value="1"></div>
+        <div><label class="lb" for="up">Đơn giá tủ (VNĐ, chưa VAT)</label><input id="up" type="text" placeholder="để trống = sale tự điền"></div>
+        <div class="span2"><label class="lb" for="pname">Tên bơm (để trống nếu chỉ báo tủ)</label><input id="pname" placeholder="vd: Bơm chìm nước thải 1,5 kW"></div>
+        <div><label class="lb" for="pmodel">Model bơm</label><input id="pmodel" placeholder="sale điền"></div>
+        <div><label class="lb" for="porigin">Hãng / xuất xứ bơm</label><input id="porigin" value="Kaiquan / Trung Quốc"></div>
+        <div class="span2"><label class="lb" for="pspec">Thông số bơm (dòng phụ)</label><input id="pspec" placeholder="không bắt buộc, vd: Q = 10 m³/h, H = 15 m, 380 V"></div>
+        <div><label class="lb" for="pprice">Đơn giá bơm (VNĐ)</label><input id="pprice" placeholder="để trống = sale tự điền"></div>
+        <div><label class="lb" for="pnote">Ghi chú về bơm (in trong tài liệu)</label><input id="pnote" placeholder="vd: cửa xả DN50"></div>
+      </div>
+      <div class="btns">
+        <button type="button" id="btnAdd" class="pri">+ Thêm vào báo giá</button>
+        <button type="button" id="btnDoc" class="ghost">Xuất tài liệu kỹ thuật tủ này (PDF)</button>
+        <span id="msg1" class="msg"></span>
+      </div>
+    </div>
+    <div id="cart" class="card">
+      <h3>4. Danh sách báo giá <span id="cartN" class="cnt"></span></h3>
+      <div id="cartT"></div>
+      <div class="grid3" style="margin-top:10px">
+        <div><label class="lb" for="cust">Kính gửi (khách hàng)</label><input id="cust" placeholder="Quý khách hàng"></div>
+        <div><label class="lb" for="proj">Công trình</label><input id="proj" placeholder="không bắt buộc"></div>
+        <div><label class="lb" for="qno">Số báo giá</label><input id="qno"></div>
+        <div><label class="lb" for="qdate">Ngày</label><input id="qdate" type="date"></div>
+      </div>
+      <details class="extra"><summary>Thêm dòng phụ kiện vào báo giá (phao, cáp…)</summary>
+        <div id="extras"></div><button type="button" class="ghost" id="addx">+ Thêm dòng</button>
+      </details>
+      <div class="btns">
+        <button type="button" id="btnQuote" class="pri">Xuất báo giá (PDF)</button>
+        <button type="button" id="btnXlsx" class="pri xl">Xuất báo giá (Excel)</button>
+        <button type="button" id="btnClear" class="ghost">Xóa danh sách</button>
+        <span id="msg" class="msg"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CÀI ĐẶT ================= -->
+<section id="tab-set" class="tab">
+  <div class="setg">
+    <div class="card">
+      <h3>Thuế GTGT</h3>
+      <div id="pp" class="pgrid"></div>
+      <p class="hint">Phần mềm không lưu giá bán. Khi xuất báo giá, nhập đơn giá nếu muốn in sẵn; để trống thì báo giá in ra là mẫu, các ô giá để trống cho sale tự điền.</p>
+    </div>
+    <div class="card">
+      <h3>Thông tin công ty (in trên tài liệu, báo giá)</h3>
+      <div id="cc" class="pgrid one"></div>
+      <h3 style="margin-top:18px">Điều kiện thương mại trong báo giá</h3>
+      <div id="tt" class="pgrid one"></div>
+    </div>
+  </div>
+  <p class="hint" style="margin:10px 4px">Cài đặt và danh sách báo giá lưu tự động trên điện thoại / trình duyệt này (xóa dữ liệu trình duyệt sẽ mất). Phiên bản app 1.4.0-web. <span id="sfile"></span></p>
+</section>
+</main>
+
+<dialog id="dv"><div class="dvh"><b id="dvT"></b><button type="button" id="dvX">Đóng ✕</button></div><div id="dvI"></div></dialog>
+
+<script src="web.js"></script>
+<script src="xlsx.js"></script>
+<script src="logic.js"></script>
+<script src="docgen.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
